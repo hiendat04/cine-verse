@@ -42,21 +42,24 @@ function App() {
             </div>
           </div>
           <div className="mt-4">
-            <button className="rounded-lg bg-white px-4 py-2 text-[10px] text-black lg:text-lg">
+            <button className="mr-2 rounded-lg bg-white px-4 py-2 text-[10px] text-black lg:text-lg">
               <FontAwesomeIcon icon={faPlay} />
               Trailer
             </button>
-            <button>Details</button>
+            <button className="rounded-lg bg-slate-300/35 px-4 py-2 text-[10px] lg:text-lg">
+              Details
+            </button>
           </div>
         </div>
-      </div>
-      <div>
-        <ul>
-          <li className="h-0.5 w-4 cursor-pointer bg-slate-600"></li>
-          <li className="h-0.5 w-4 cursor-pointer bg-slate-600"></li>
-          <li className="h-0.5 w-4 cursor-pointer bg-slate-600"></li>
-          <li className="h-0.5 w-4 cursor-pointer bg-slate-600"></li>
-        </ul>
+        <div className="absolute right-8 bottom-[10%]">
+          <ul className="flex gap-1">
+            <li className="h-1 w-6 cursor-pointer bg-slate-100"></li>
+            <li className="h-1 w-6 cursor-pointer bg-slate-600"></li>
+            <li className="h-1 w-6 cursor-pointer bg-slate-600"></li>
+            <li className="h-1 w-6 cursor-pointer bg-slate-600"></li>
+            <li className="bg-sl"></li>
+          </ul>
+        </div>
       </div>
     </div>
   );
