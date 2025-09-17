@@ -1,4 +1,4 @@
-  import FeatureMovies from "./components/FeatureMovies/Index";
+import FeatureMovies from "./components/FeatureMovies/Index";
 import Header from "./components/Header";
 
 function App() {
