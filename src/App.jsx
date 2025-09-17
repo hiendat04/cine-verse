@@ -1,4 +1,4 @@
-import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
+import { faMagnifyingGlass, faPlay } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 function App() {
@@ -17,6 +17,40 @@ function App() {
           />
         </div>
       </header>
+      <div>
+        <img src="" />
+        <div>
+          <p>Inside Out 2</p>
+          <div>
+            <p>PG 13</p>
+            <p>2024-06-11</p>
+          </div>
+          <div>
+            <p>Overview</p>
+            <p>
+              Lorem ipsum, dolor sit amet consectetur adipisicing elit. At,
+              commodi nihil. Eveniet placeat est laborum repellendus explicabo,
+              porro doloremque deserunt obcaecati sequi dolore dolores libero
+              dicta expedita quidem tenetur iusto.
+            </p>
+          </div>
+          <div>
+            <button>
+              <FontAwesomeIcon icon={faPlay} />
+              Trailer
+            </button>
+            <button>Details</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <ul>
+          <li className="h-0.5 w-4 cursor-pointer bg-slate-600"></li>
+          <li className="h-0.5 w-4 cursor-pointer bg-slate-600"></li>
+          <li className="h-0.5 w-4 cursor-pointer bg-slate-600"></li>
+          <li className="h-0.5 w-4 cursor-pointer bg-slate-600"></li>
+        </ul>
+      </div>
     </div>
   );
 }
