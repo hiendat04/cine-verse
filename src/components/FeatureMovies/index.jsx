@@ -19,10 +19,9 @@ const FeatureMovies = () => {
   }, []);
 
   console.log({ movies });
-
   return (
     <div className="relative text-white">
-      <Movie />
+      <Movie data={movies[0]} />
       <PaginateIndicator />
     </div>
   );
