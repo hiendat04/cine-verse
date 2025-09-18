@@ -1,3 +1,5 @@
+import MovieCard from "./MovieCard";
+
 const MediaList = () => {
   return (
     <div className="bg-black px-8 py-10 text-[1.2vw] text-white">
@@ -10,6 +12,14 @@ const MediaList = () => {
           <li className="cursor-pointer rounded px-2 py-1">Movie</li>
           <li className="cursor-pointer rounded px-2 py-1">TV Show</li>
         </ul>
+      </div>
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4">
+        <MovieCard />
+        <MovieCard />
+        <MovieCard />
+        <MovieCard />
+        <MovieCard />
+        <MovieCard />
       </div>
     </div>
   );
