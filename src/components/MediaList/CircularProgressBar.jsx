@@ -1,16 +1,27 @@
-const CircularProgressBar = ({ percent = 50 }) => {
+const CircularProgressBar = ({
+  percent = 12,
+  size = 3,
+  strokeWidth = 0.25,
+}) => {
+  const radius = size / 2 - strokeWidth;
   return (
     <div>
-      <svg width="50px" height="50px">
-        <circle r="20px" cx="25px" cy="25px" stroke="white" strokeWidth="5px" />
+      <svg width={`${size}vw`} height={`${size}vw`}>
         <circle
-          r="20px"
-          cx="25px"
-          cy="25px"
+          r={`${radius}vw`}
+          cx={`${size / 2}vw`}
+          cy={`${size / 2}vw`}
+          stroke="white"
+          strokeWidth={`${strokeWidth}vw`}
+        />
+        <circle
+          r={`${radius}vw`}
+          cx={`${size / 2}vw`}
+          cy={`${size / 2}vw`}
           stroke="green"
-          strokeWidth="5px"
-          strokeDasharray={125.65}
-          strokeDashoffset={125.65 * (1 - percent / 100)}
+          strokeWidth={`${strokeWidth}vw`}
+          strokeDasharray={`${2 * radius * Math.PI}vw`}
+          strokeDashoffset={`${2 * radius * Math.PI * (1 - percent / 100)}vw`}
           transform="rotate(-90)"
           style={{ transformOrigin: "center" }}
           strokeLinecap="round"
@@ -18,9 +29,9 @@ const CircularProgressBar = ({ percent = 50 }) => {
         />
         <text
           fill="white"
-          x="25px"
-          y="25px"
-          fontSize="20px"
+          x={`${size / 2}vw`}
+          y={`${size / 2}vw`}
+          fontSize="1.2vw"
           alignmentBaseline="middle"
           textAnchor="middle"
         >

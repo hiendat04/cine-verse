@@ -7,7 +7,7 @@ const MovieCard = () => {
         className="rounded-lg"
         src="https://image.tmdb.org/t/p/w500/Q2OajDi2kcO6yErb1IAyVDTKMs.jpg"
       />
-      <div className="px-4 py-2">
+      <div className="relative -top-[1.5vw] px-4">
         <CircularProgressBar />
         <p className="mt-2 font-bold">Kingdom of the Planet</p>
         <p className="text-slate-300">2024-05-08</p>
