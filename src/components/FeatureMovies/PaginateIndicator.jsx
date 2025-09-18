@@ -1,4 +1,18 @@
+import { useEffect } from "react";
+
 const PaginateIndicator = ({ movies, activeMovieId, setActiveMovieId }) => {
+  useEffect(() => {
+    let index = 0;
+    const interval = setInterval(() => {
+      setActiveMovieId(movies[index]?.id);
+      index = (index + 1) % movies.length;
+    }, 5000);
+
+    return () => {
+      clearInterval(interval);
+    };
+  }, [movies, setActiveMovieId]);
+
   return (
     <div className="absolute right-8 bottom-[10%]">
       <ul className="flex gap-1">
