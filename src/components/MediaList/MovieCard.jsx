@@ -1,10 +1,14 @@
 const MovieCard = () => {
   return (
-    <div>
-      <img />
-      <div>
+    <div className="rounded-lg border border-slate-800">
+      <img
+        className="rounded-lg"
+        src="https://image.tmdb.org/t/p/w500/Q2OajDi2kcO6yErb1IAyVDTKMs.jpg"
+      />
+      <div className="px-4 py-2">
         <p>69</p>
-        <p>Kingdom of the Planet</p>
+        <p className="mt-2 font-bold">Kingdom of the Planet</p>
+        <p className="text-slate-300">2024-05-08</p>
       </div>
     </div>
   );
