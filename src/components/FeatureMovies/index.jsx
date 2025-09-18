@@ -3,6 +3,7 @@ import Movie from "./Movie";
 import { useEffect, useState } from "react";
 const FeatureMovies = () => {
   const [movies, setMovies] = useState([]);
+  const [activeMovieId, setActiveMovieId] = useState();
 
   useEffect(() => {
     fetch("https://api.themoviedb.org/3/movie/popular", {
@@ -14,15 +15,24 @@ const FeatureMovies = () => {
       },
     }).then(async (res) => {
       const data = await res.json();
-      setMovies(data.results);
+      const popularMovies = data.results.slice(0, 4);
+      setMovies(popularMovies);
+      setActiveMovieId(popularMovies[0].id);
     });
   }, []);
 
-  console.log({ movies });
   return (
     <div className="relative text-white">
-      <Movie data={movies[0]} />
-      <PaginateIndicator />
+      {movies
+        .filter((movie) => movie.id == activeMovieId)
+        .map((movie) => (
+          <Movie key={movie.id} data={movie} />
+        ))}
+      <PaginateIndicator
+        movies={movies}
+        activeMovieId={activeMovieId}
+        setActiveMovieId={setActiveMovieId}
+      />
     </div>
   );
 };
