@@ -2,7 +2,6 @@ import { faPlay } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 const Movie = ({ data }) => {
-  console.log(data);
   const { backdrop_path, title, release_date, overview } = data;
   return (
     <div>
