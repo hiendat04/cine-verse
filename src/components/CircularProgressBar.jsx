@@ -36,7 +36,7 @@ const CircularProgressBar = ({
           alignmentBaseline="middle"
           textAnchor="middle"
         >
-          {percent}
+          {percent.toString()}
         </text>
       </svg>
     </div>

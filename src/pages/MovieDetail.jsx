@@ -3,13 +3,14 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import CircularProgressBar from "../components/CircularProgressBar";
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { groupBy } from "lodash";
 
 const MovieDetail = () => {
   const { id } = useParams();
   const [movieInfo, setMovieInfo] = useState({});
 
   useEffect(() => {
-    const url = `https://api.themoviedb.org/3/movie/${id}?append_to_response=release_dates`;
+    const url = `https://api.themoviedb.org/3/movie/${id}?append_to_response=release_dates,credits`;
     if (url) {
       fetch(url, {
         method: "GET",
@@ -31,6 +32,12 @@ const MovieDetail = () => {
       (result) => result.iso_3166_1 == "US",
     )?.release_dates || []
   ).find((releaseDate) => releaseDate.certification)?.certification;
+
+  const crews = (movieInfo.credits?.crew || [])
+    .filter((crew) => ["Director", "Screenplay", "Writer"].includes(crew.job))
+    .map((crew) => ({ id: crew.id, job: crew.job, name: crew.name }));
+
+  const groupedCrews = groupBy(crews, "job");
 
   return (
     <div className="relative overflow-hidden text-white">
@@ -74,14 +81,12 @@ const MovieDetail = () => {
             <p className="mb-2 text-[1.3vw] font-bold">Overview</p>
             <p>{movieInfo.overview}</p>
             <div className="mt-4 grid grid-cols-2 gap-2">
-              <div>
-                <p className="font-bold">Director</p>
-                <p>Christopher Nolan</p>
-              </div>
-              <div>
-                <p className="font-bold">Writer</p>
-                <p>Dan Frey, Chris Brown</p>
-              </div>
+              {Object.keys(groupedCrews).map((job) => (
+                <div key={job}>
+                  <p className="font-bold">{job}</p>
+                  <p>{groupedCrews[job].map((crew) => crew.name).join(", ")}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
