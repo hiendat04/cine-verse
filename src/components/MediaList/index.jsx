@@ -45,6 +45,7 @@ const MediaList = ({ title, tabs }) => {
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6 lg:gap-8">
         {mediaList.map((media) => (
           <MovieCard
+            id={media.id}
             key={media.id}
             title={media.title || media.original_name}
             release_date={media.release_date || media.first_air_date}
