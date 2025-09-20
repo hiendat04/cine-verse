@@ -4,12 +4,15 @@ import CircularProgressBar from "../components/CircularProgressBar";
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { groupBy } from "lodash";
+import Loading from "../components/Loading";
 
 const MovieDetail = () => {
   const { id } = useParams();
   const [movieInfo, setMovieInfo] = useState({});
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
+    setIsLoading(true);
     const url = `https://api.themoviedb.org/3/movie/${id}?append_to_response=release_dates,credits`;
     if (url) {
       fetch(url, {
@@ -19,11 +22,17 @@ const MovieDetail = () => {
           Authorization:
             "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJmY2IzYWY4MzhmNTgxY2IyMTFlNmZlZWI5YjVhYWRkYyIsIm5iZiI6MTczNDMzOTQ5NC4yMTEsInN1YiI6IjY3NWZlYmE2OTZjZmRkYmYxOWNjZDJjZiIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.X784ao5bLyFRagD_CJ-o705pamHW1jvk74yYQ4WPNr4",
         },
-      }).then(async (res) => {
-        console.log({ res });
-        const data = await res.json();
-        setMovieInfo(data);
-      });
+      })
+        .then(async (res) => {
+          const data = await res.json();
+          setMovieInfo(data);
+        })
+        .catch((err) => {
+          console.log(err);
+        })
+        .finally(() => {
+          setIsLoading(false);
+        });
     }
   }, [id]);
 
@@ -38,6 +47,10 @@ const MovieDetail = () => {
     .map((crew) => ({ id: crew.id, job: crew.job, name: crew.name }));
 
   const groupedCrews = groupBy(crews, "job");
+
+  if (isLoading) {
+    return <Loading />;
+  }
 
   return (
     <div className="relative overflow-hidden text-white">
