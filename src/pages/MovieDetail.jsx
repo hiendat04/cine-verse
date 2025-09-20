@@ -1,29 +1,68 @@
 import { faPlay } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import CircularProgressBar from "../components/CircularProgressBar";
+import { useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
 
 const MovieDetail = () => {
+  const { id } = useParams();
+  const [movieInfo, setMovieInfo] = useState({});
+
+  useEffect(() => {
+    const url = `https://api.themoviedb.org/3/movie/${id}?append_to_response=release_dates`;
+    if (url) {
+      fetch(url, {
+        method: "GET",
+        headers: {
+          accept: "application/json",
+          Authorization:
+            "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJmY2IzYWY4MzhmNTgxY2IyMTFlNmZlZWI5YjVhYWRkYyIsIm5iZiI6MTczNDMzOTQ5NC4yMTEsInN1YiI6IjY3NWZlYmE2OTZjZmRkYmYxOWNjZDJjZiIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.X784ao5bLyFRagD_CJ-o705pamHW1jvk74yYQ4WPNr4",
+        },
+      }).then(async (res) => {
+        console.log({ res });
+        const data = await res.json();
+        setMovieInfo(data);
+      });
+    }
+  }, [id]);
+
+  const certification = (
+    (movieInfo.release_dates?.results || []).find(
+      (result) => result.iso_3166_1 == "US",
+    )?.release_dates || []
+  ).find((releaseDate) => releaseDate.certification)?.certification;
+
   return (
-    <div className="relative text-white overflow-hidden">
+    <div className="relative overflow-hidden text-white">
       <img
         className="absolute inset-0 brightness-[.2]"
-        src="https://image.tmdb.org/t/p/original/1RgPyOhN4DRs225BGTlHJqCudII.jpg"
+        src={`https://image.tmdb.org/t/p/original${movieInfo.backdrop_path}`}
       />
       <div className="relative mx-auto flex max-w-screen-xl gap-6 px-6 py-10 lg:gap-8">
         <div className="flex-1">
-          <img src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg" />
+          <img
+            src={`https://image.tmdb.org/t/p/w500${movieInfo.poster_path}`}
+          />
         </div>
         <div className="flex-[2] text-[1.2vw]">
-          <p className="mb-2 text-[2vw] font-bold">Test</p>
+          <p className="mb-2 text-[2vw] font-bold">{movieInfo.title}</p>
           <div className="flex items-center gap-4">
-            <span className="text-gray border border-gray-400 p-1">G</span>
-            <p>2025-09-20</p>
-            <p>Fantasy, Adventure</p>
+            <span className="text-gray border border-gray-400 p-1">
+              {certification}
+            </span>
+            <p>{movieInfo.release_date}</p>
+            <p>
+              {(movieInfo.genres || []).map((genre) => genre.name).join(", ")}
+            </p>
           </div>
 
           <div className="mt-4 flex items-center gap-4">
             <div className="flex items-center gap-2">
-              <CircularProgressBar percent={90} size={3.5} strokeWidth={0.3} />{" "}
+              <CircularProgressBar
+                percent={Math.round(movieInfo.vote_average * 10)}
+                size={3.5}
+                strokeWidth={0.3}
+              />{" "}
               Rating
             </div>
             <button>
@@ -32,13 +71,8 @@ const MovieDetail = () => {
             </button>
           </div>
           <div className="mt-4">
-            <p className="mb-2 text-[1.3vw] font-bold"> Overview</p>
-            <p>
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit.
-              Praesentium iusto omnis mollitia minima enim corporis maxime a
-              quisquam, facere quasi tempora molestiae amet, deserunt voluptate
-              quis doloribus dolorem harum laborum.
-            </p>
+            <p className="mb-2 text-[1.3vw] font-bold">Overview</p>
+            <p>{movieInfo.overview}</p>
             <div className="mt-4 grid grid-cols-2 gap-2">
               <div>
                 <p className="font-bold">Director</p>
