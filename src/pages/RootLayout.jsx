@@ -6,7 +6,6 @@ const RootLayout = () => {
     <div>
       <Header />
       <Outlet />
-      <p>Footer</p>
     </div>
   );
 };
