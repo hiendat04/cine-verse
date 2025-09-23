@@ -16,7 +16,7 @@ const Banner = ({ mediaInfo }) => {
 
   const groupedCrews = groupBy(crews, "job");
   return (
-    <div className="relative overflow-hidden text-white">
+    <div className="relative overflow-hidden text-white shadow-sm shadow-slate-500">
       <img
         className="absolute inset-0 brightness-[.2]"
         src={`https://image.tmdb.org/t/p/original${mediaInfo.backdrop_path}`}
