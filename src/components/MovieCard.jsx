@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import CircularProgressBar from "../CircularProgressBar";
+import CircularProgressBar from "./CircularProgressBar";
 
 const MovieCard = ({
   title,
@@ -9,7 +9,6 @@ const MovieCard = ({
   mediaType,
   id,
 }) => {
-  console.log(mediaType);
   return (
     <Link to={`/movie/${id}`}>
       <div className="relative rounded-lg border border-slate-800">
