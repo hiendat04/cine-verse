@@ -28,3 +28,5 @@ export const TOP_RATED_TABS = [
     url: "https://api.themoviedb.org/3/tv/top_rated?language=en-US&page=1",
   },
 ];
+
+
