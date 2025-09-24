@@ -19,7 +19,7 @@ const Banner = ({
 
   const groupedCrews = groupBy(crews, "job");
   return (
-    <div className="relative overflow-hidden text-white shadow-sm shadow-slate-500">
+    <div className="relative overflow-hidden text-white shadow-sm shadow-slate-500 bg-black">
       <ImageComponent
         className="absolute inset-0 w-full brightness-[.2] aspect-video"
         src={`https://image.tmdb.org/t/p/original${backdrop_path}`}

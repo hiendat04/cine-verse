@@ -5,6 +5,7 @@ import ActorList from "@components/MediaDetail/ActorList";
 import RelatedMediaList from "@/components/MediaDetail/RelatedMediaList";
 import useFetch from "@hooks/useFetch";
 import TVShowInformation from "@components/MediaDetail/TVShowInformation";
+import SeasonList from "@components/MediaDetail/SeasonList";
 
 const TVShowDetail = () => {
   const { id } = useParams();
@@ -61,12 +62,13 @@ const TVShowDetail = () => {
                 episode_count: cast.roles[0]?.episode_count,
               }))}
             />
+            <SeasonList seasons={(tvInfo.seasons || []).reverse()} />
             <RelatedMediaList
               mediaList={relatedTVShow}
               isLoading={isRecommendationLoading}
             />
           </div>
-          <div className="flex-1"> 
+          <div className="flex-1">
             <TVShowInformation tvInfo={tvInfo} />
           </div>
         </div>
