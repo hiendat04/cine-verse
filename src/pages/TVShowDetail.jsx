@@ -13,12 +13,12 @@ const TVShowDetail = () => {
     url: `/tv/${id}?append_to_response=content_ratings,aggregate_credits`,
   });
 
-  const { data: recommendationResponse, isLoading: isRelatedMediaListLoading } =
+  const { data: recommendationResponse, isLoading: isRecommendationLoading } =
     useFetch({
       url: `/tv/${id}/recommendations`,
     });
 
-  const relatedMovies = recommendationResponse.results || [];
+  const relatedTVShow = recommendationResponse.results || [];
 
   const certification = (tvInfo.content_ratings?.results || []).find(
     (result) => result.iso_3166_1 == "US",
@@ -29,6 +29,7 @@ const TVShowDetail = () => {
       const jobs = (crew.jobs || []).map((j) => j.job);
       return ["Director", "Writer"].some((job) => jobs.find((j) => j == job));
     })
+    .slice(0, 5)
     .map((crew) => ({ id: crew.id, job: crew.jobs[0].job, name: crew.name }));
 
   if (isLoading) {
@@ -61,11 +62,11 @@ const TVShowDetail = () => {
               }))}
             />
             <RelatedMediaList
-              mediaList={relatedMovies}
-              isLoading={isRelatedMediaListLoading}
+              mediaList={relatedTVShow}
+              isLoading={isRecommendationLoading}
             />
           </div>
-          <div className="flex-1">
+          <div className="flex-1"> 
             <MovieInformation tvInfo={tvInfo} />
           </div>
         </div>

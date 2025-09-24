@@ -21,7 +21,7 @@ const Banner = ({
   return (
     <div className="relative overflow-hidden text-white shadow-sm shadow-slate-500">
       <ImageComponent
-        className="absolute inset-0 w-full brightness-[.2]"
+        className="absolute inset-0 w-full brightness-[.2] aspect-video"
         src={`https://image.tmdb.org/t/p/original${backdrop_path}`}
         width={900}
         height={500}

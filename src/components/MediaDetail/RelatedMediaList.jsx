@@ -17,6 +17,7 @@ const RelatedMediaList = ({ mediaList = [], isLoading }) => {
               poster_path={media.poster_path}
               percent={Math.round(media.vote_average * 10)}
               id={media.id}
+              mediaType={media.media_type}
             />
           ))}
         </div>
