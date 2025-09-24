@@ -25,12 +25,6 @@ const MovieCard = ({
           width={210}
           height={300}
         />
-        {/* <img
-          className="rounded-lg w-full"
-          src={`https://image.tmdb.org/t/p/w500${poster_path}`}
-          width={210}
-          height={300}
-        /> */}
         <div className="relative -top-[1.5vw] px-4">
           <CircularProgressBar
             percent={percent}
