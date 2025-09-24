@@ -18,7 +18,7 @@ const Banner = ({ mediaInfo }) => {
   return (
     <div className="relative overflow-hidden text-white shadow-sm shadow-slate-500">
       <img
-        className="absolute inset-0 brightness-[.2]"
+        className="absolute inset-0 brightness-[.2] w-full"
         src={`https://image.tmdb.org/t/p/original${mediaInfo.backdrop_path}`}
       />
       <div className="relative mx-auto flex max-w-screen-xl gap-6 px-6 py-10 lg:gap-8">
