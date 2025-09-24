@@ -1,9 +1,15 @@
-const ActorInfo = ({ id, name, character, profile_path }) => {
+const ActorInfo = ({ name, character, profile_path }) => {
   return (
-    <div className="rounded-lg border border-slate-300 bg-black shadow-sm m-2">
+    <div className="m-2 rounded-lg border border-slate-300 bg-black shadow-sm">
       <img
         className="rounded-lg"
-        src={profile_path ? `https://media.themoviedb.org/t/p/w276_and_h350_face${profile_path}` : '/ActorNoImage.svg'}
+        src={
+          profile_path
+            ? `https://media.themoviedb.org/t/p/w276_and_h350_face${profile_path}`
+            : "/ActorNoImage.svg"
+        }
+        width={276}
+        height={350}
       />
       <div className="p-3">
         <p className="font-bold">{name}</p>
