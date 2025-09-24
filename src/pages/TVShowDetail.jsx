@@ -3,7 +3,6 @@ import Loading from "@components/Loading";
 import Banner from "@components/MediaDetail/Banner";
 import ActorList from "@components/MediaDetail/ActorList";
 import RelatedMediaList from "@/components/MediaDetail/RelatedMediaList";
-import MovieInfo from "@components/MediaDetail/MovieInformation";
 import useFetch from "@hooks/useFetch";
 import MovieInformation from "@components/MediaDetail/MovieInformation";
 
@@ -11,7 +10,7 @@ const TVShowDetail = () => {
   const { id } = useParams();
 
   const { data: tvInfo, isLoading } = useFetch({
-    url: `/tv/${id}?append_to_response=release_dates,credits`,
+    url: `/tv/${id}?append_to_response=content_ratings,aggregate_credits`,
   });
 
   const { data: recommendationResponse, isLoading: isRelatedMediaListLoading } =
@@ -20,6 +19,17 @@ const TVShowDetail = () => {
     });
 
   const relatedMovies = recommendationResponse.results || [];
+
+  const certification = (tvInfo.content_ratings?.results || []).find(
+    (result) => result.iso_3166_1 == "US",
+  )?.rating;
+
+  const crews = (tvInfo.aggregate_credits?.crew || [])
+    .filter((crew) => {
+      const jobs = (crew.jobs || []).map((j) => j.job);
+      return ["Director", "Writer"].some((job) => jobs.find((j) => j == job));
+    })
+    .map((crew) => ({ id: crew.id, job: crew.jobs[0].job, name: crew.name }));
 
   if (isLoading) {
     return <Loading />;
@@ -33,9 +43,9 @@ const TVShowDetail = () => {
         title={tvInfo.name}
         backdrop_path={tvInfo.backdrop_path}
         poster_path={tvInfo.poster_path}
-        // certification={certification}
-        // crews={crews}
-        release_date={tvInfo.release_date}
+        certification={certification}
+        crews={crews}
+        release_date={tvInfo.first_air_date}
         genres={tvInfo.genres}
         vote_average={tvInfo.vote_average}
         overview={tvInfo.overview}
