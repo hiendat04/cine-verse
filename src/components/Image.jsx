@@ -11,6 +11,11 @@ const ImageComponent = ({ src, width, height, className }) => {
     img.onload = () => {
       setCurrentSrc(src);
     };
+
+    return () => {
+      // Clean up function
+      img.onload = null;
+    };
   }, [src]);
 
   return (
