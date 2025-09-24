@@ -4,6 +4,7 @@ import ActorInfo from "./ActorInfo";
 const ActorList = ({ actors = [] }) => {
   const [isShowMore, setIsShowMore] = useState(false);
   const currentActors = isShowMore ? actors.slice(0, 32) : actors.slice(0, 4);
+  console.log({ currentActors });
   return (
     <div>
       <p className="mb-4 text-[1.4vw] font-bold">Actor</p>
@@ -15,6 +16,7 @@ const ActorList = ({ actors = [] }) => {
             name={actor.name}
             character={actor.character}
             profile_path={actor.profile_path}
+            episode_count={actor.episode_count}
           />
         ))}
       </div>
@@ -22,7 +24,7 @@ const ActorList = ({ actors = [] }) => {
         className="mt-1 ml-2 cursor-pointer"
         onClick={() => setIsShowMore(!isShowMore)}
       >
-        {isShowMore ? 'Show Less' : 'Show More'}
+        {isShowMore ? "Show Less" : "Show More"}
       </p>
     </div>
   );
