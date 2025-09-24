@@ -1,6 +1,6 @@
 import { currencyFormatter } from "@libs/utils";
 
-const MovieInfo = ({ movieInfo = {} }) => {
+const MovieInformation = ({ movieInfo = {} }) => {
   return (
     <div>
       <p className="mb-4 text-[1.4vw] font-bold">Information</p>
@@ -33,4 +33,4 @@ const MovieInfo = ({ movieInfo = {} }) => {
     </div>
   );
 };
-export default MovieInfo;
+export default MovieInformation;
