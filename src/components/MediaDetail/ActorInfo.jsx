@@ -8,7 +8,6 @@ const ActorInfo = ({ id, name, character, profile_path }) => {
       <div className="p-3">
         <p className="font-bold">{name}</p>
         <p>{character}</p>
-        <p>18</p>
       </div>
     </div>
   );

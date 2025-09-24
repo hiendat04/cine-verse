@@ -1,5 +1,4 @@
 import { useParams } from "react-router-dom";
-import { useEffect, useState } from "react";
 import Loading from "@components/Loading";
 import Banner from "@components/MediaDetail/Banner";
 import ActorList from "@components/MediaDetail/ActorList";
@@ -9,40 +8,19 @@ import useFetch from "@hooks/useFetch";
 
 const MovieDetail = () => {
   const { id } = useParams();
-  const [isRelatedMediaListLoading, setIsRelatedMediaListLoading] =
-    useState(false);
-  const [relatedMovies, setRelatedMovies] = useState([]);
 
   const { data: movieInfo, isLoading } = useFetch({
     url: `/movie/${id}?append_to_response=release_dates,credits`,
   });
 
-  useEffect(() => {
-    setIsRelatedMediaListLoading(true);
-    const url = `https://api.themoviedb.org/3/movie/${id}/recommendations`;
-    if (url) {
-      fetch(url, {
-        method: "GET",
-        headers: {
-          accept: "application/json",
-          Authorization: `Bearer ${import.meta.env.VITE_API_TOKEN}`,
-        },
-      })
-        .then(async (res) => {
-          const data = await res.json();
-          const currentRelatedMovies = data?.results.slice(0, 12);
-          setRelatedMovies(currentRelatedMovies);
-        })
-        .catch((err) => {
-          console.log(err);
-        })
-        .finally(() => {
-          setIsRelatedMediaListLoading(false);
-        });
-    }
-  }, [id]);
+  const { data: recommendationResponse, isLoading: isRelatedMediaListLoading } =
+    useFetch({
+      url: `/movie/${id}/recommendations`,
+    });
 
-  if (isLoading || isRelatedMediaListLoading) {
+  const relatedMovies = recommendationResponse.results || [];
+
+  if (isLoading) {
     return <Loading />;
   }
 
@@ -53,7 +31,10 @@ const MovieDetail = () => {
         <div className="sm:g-8 mx-auto flex max-w-screen-xl gap-6 px-6 py-10">
           <div className="flex-[2]">
             <ActorList actors={movieInfo?.credits?.cast || []} />
-            <RelatedMediaList mediaList={relatedMovies} />
+            <RelatedMediaList
+              mediaList={relatedMovies}
+              isLoading={isRelatedMediaListLoading}
+            />
           </div>
           <div className="flex-1">
             <MovieInfo movieInfo={movieInfo} />
