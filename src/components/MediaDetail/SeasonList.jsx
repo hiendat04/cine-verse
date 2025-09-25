@@ -1,12 +1,15 @@
 import CircularProgressBar from "@components/CircularProgressBar";
 import ImageComponent from "@components/Image";
+import { useState } from "react";
 
 const SeasonList = ({ seasons = [] }) => {
+  const [isShowMore, setIsShowMore] = useState(true);
+  const currentSeasons = isShowMore ? seasons.slice(0, 3) : seasons;
   return (
     <div className="mt-8 text-[1.3vw]">
       <p className="mb-4 text-[1.4vw] font-bold">Seasons</p>
       <div className="space-y-5">
-        {seasons.map((season) => (
+        {currentSeasons.map((season) => (
           <div
             key={season.id}
             className="flex gap-4 rounded-lg border border-slate-200 p-3 shadow-md"
@@ -38,6 +41,14 @@ const SeasonList = ({ seasons = [] }) => {
           </div>
         ))}
       </div>
+      <p
+        className="mt-3 cursor-pointer font-bold"
+        onClick={() => {
+          setIsShowMore(!isShowMore);
+        }}
+      >
+        {isShowMore ? "Show More" : "Show Less"}
+      </p>
     </div>
   );
 };
