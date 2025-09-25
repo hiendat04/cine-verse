@@ -6,17 +6,17 @@ const ImageComponent = ({ src, width, height, className }) => {
   );
 
   useEffect(() => {
-    const img = new Image();
-    img.src = src;
-    img.onload = () => {
-      setCurrentSrc(src);
-    };
+    if (src) {
+      const img = new Image();
+      img.src = src;
+      img.onload = () => {
+        setCurrentSrc(src);
+      };
 
-    return () => {
-      // Clean up function
-      img.onload = null;
-    };
-  }, [src]);
+      return;
+    }
+    setCurrentSrc(`https://placehold.co/${width}x${height}?text=No Image`);
+  }, [src, width, height]);
 
   return (
     <img

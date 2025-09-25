@@ -15,13 +15,14 @@ const Banner = ({
   vote_average,
   overview,
 }) => {
-
-
+  if (!title) {
+    return null;
+  }
   const groupedCrews = groupBy(crews, "job");
   return (
-    <div className="relative overflow-hidden text-white shadow-sm shadow-slate-500 bg-black">
+    <div className="relative overflow-hidden bg-black text-white shadow-sm shadow-slate-500">
       <ImageComponent
-        className="absolute inset-0 w-full brightness-[.2] aspect-video"
+        className="absolute inset-0 aspect-video w-full brightness-[.2]"
         src={`https://image.tmdb.org/t/p/original${backdrop_path}`}
         width={900}
         height={500}
