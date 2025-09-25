@@ -49,7 +49,7 @@ const MovieDetail = () => {
         vote_average={movieInfo.vote_average}
         overview={movieInfo.overview}
         trailerVideoKey={
-          (movieInfo.videos.results || []).find(
+          (movieInfo.videos?.results || []).find(
             (video) => video.type == "Trailer",
           )?.key
         }

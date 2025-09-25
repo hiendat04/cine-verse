@@ -2,9 +2,10 @@ import ImageComponent from "@components/Image";
 import { useModalContext } from "@context/ModalProvider";
 import { faPlay } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { Link } from "react-router-dom";
 
 const Movie = ({ data, trailerVideoKey }) => {
-  const { backdrop_path, title, release_date, overview } = data;
+  const { id, backdrop_path, title, release_date, overview } = data;
   const { setIsShowing, setContent } = useModalContext();
   return (
     <div>
@@ -42,9 +43,11 @@ const Movie = ({ data, trailerVideoKey }) => {
             <FontAwesomeIcon icon={faPlay} />
             Trailer
           </button>
-          <button className="rounded-lg bg-slate-300/35 px-4 py-2 text-[10px] lg:text-lg">
-            Details
-          </button>
+          <Link to={`/movie/${id}`}>
+            <button className="cursor-pointer rounded-lg bg-slate-300/35 px-4 py-2 text-[10px] lg:text-lg">
+              View Details
+            </button>
+          </Link>
         </div>
       </div>
     </div>
