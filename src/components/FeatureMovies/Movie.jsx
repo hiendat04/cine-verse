@@ -1,9 +1,11 @@
 import ImageComponent from "@components/Image";
+import { useModalContext } from "@context/ModalProvider";
 import { faPlay } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
-const Movie = ({ data }) => {
+const Movie = ({ data, trailerVideoKey }) => {
   const { backdrop_path, title, release_date, overview } = data;
+  const { setIsShowing, setContent } = useModalContext();
   return (
     <div>
       <ImageComponent
@@ -24,7 +26,19 @@ const Movie = ({ data }) => {
           </div>
         </div>
         <div className="mt-4">
-          <button className="mr-2 rounded-lg bg-white px-4 py-2 text-[10px] text-black lg:text-lg">
+          <button
+            onClick={() => {
+              setIsShowing(true);
+              setContent(
+                <iframe
+                  title="trailer"
+                  src={`https://www.youtube.com/embed/${trailerVideoKey}`}
+                  className="aspect-video w-[50vw]"
+                />,
+              );
+            }}
+            className="mr-2 cursor-pointer rounded-lg bg-white px-4 py-2 text-[10px] text-black lg:text-lg"
+          >
             <FontAwesomeIcon icon={faPlay} />
             Trailer
           </button>
