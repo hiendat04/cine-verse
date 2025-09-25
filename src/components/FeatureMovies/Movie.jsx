@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 
 const Movie = ({ data, trailerVideoKey }) => {
   const { id, backdrop_path, title, release_date, overview } = data;
-  const { setIsShowing, setContent } = useModalContext();
+  const { openPopup } = useModalContext();
   return (
     <div>
       <ImageComponent
@@ -29,8 +29,7 @@ const Movie = ({ data, trailerVideoKey }) => {
         <div className="mt-4">
           <button
             onClick={() => {
-              setIsShowing(true);
-              setContent(
+              openPopup(
                 <iframe
                   title="trailer"
                   src={`https://www.youtube.com/embed/${trailerVideoKey}`}

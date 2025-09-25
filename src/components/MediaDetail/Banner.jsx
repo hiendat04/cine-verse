@@ -17,7 +17,7 @@ const Banner = ({
   overview,
   trailerVideoKey,
 }) => {
-  const { setIsShowing, setContent } = useModalContext();
+  const { openPopup } = useModalContext();
 
   if (!title) {
     return null;
@@ -60,16 +60,15 @@ const Banner = ({
               Rating
             </div>
             <button
-              onClick={() => {
-                setIsShowing(true);
-                setContent(
+              onClick={() =>
+                openPopup(
                   <iframe
                     title="trailer"
                     src={`https://www.youtube.com/embed/${trailerVideoKey}`}
                     className="aspect-video w-[50vw]"
                   />,
-                );
-              }}
+                )
+              }
             >
               <FontAwesomeIcon icon={faPlay} className="mr-1 cursor-pointer" />
               Trailer
