@@ -1,6 +1,9 @@
 import CircularProgressBar from "@components/CircularProgressBar";
 import ImageComponent from "@components/Image";
-import { faChevronCircleDown, faChevronCircleUp } from "@fortawesome/free-solid-svg-icons";
+import {
+  faChevronCircleDown,
+  faChevronCircleUp,
+} from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useState } from "react";
 
@@ -52,7 +55,11 @@ const SeasonList = ({ seasons = [] }) => {
                     onClick={() => {
                       setIsShowMoreOverview(!isShowMoreOverview);
                     }}
-                    icon={isShowMoreOverview ? faChevronCircleDown : faChevronCircleUp}
+                    icon={
+                      isShowMoreOverview
+                        ? faChevronCircleDown
+                        : faChevronCircleUp
+                    }
                     className="ml-2 cursor-pointer"
                   />
                 )}
