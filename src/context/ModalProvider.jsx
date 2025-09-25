@@ -1,6 +1,11 @@
-import { createContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 const ModalContext = createContext();
+
+// eslint-disable-next-line react-refresh/only-export-components
+export const useModalContext = () => {
+  return useContext(ModalContext);
+};
 
 const ModalProvider = ({ children }) => {
   const [isShowing, setIsShowing] = useState(false);
@@ -17,16 +22,16 @@ const ModalProvider = ({ children }) => {
   return (
     <ModalContext.Provider value={{ setIsShowing, setContent }}>
       {children}
-      <div className="fixed inset-0">
-        {isShowing && (
+      {isShowing && (
+        <div className="fixed inset-0">
           <div
             className="absolute inset-0 flex items-center justify-center bg-slate-600/50"
             onClick={() => setIsShowing(false)}
           >
             {content}
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </ModalContext.Provider>
   );
 };

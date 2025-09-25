@@ -3,6 +3,7 @@ import CircularProgressBar from "../CircularProgressBar";
 import { faPlay } from "@fortawesome/free-solid-svg-icons";
 import { groupBy } from "lodash";
 import ImageComponent from "@components/Image";
+import { useModalContext } from "@context/ModalProvider";
 
 const Banner = ({
   title,
@@ -14,10 +15,14 @@ const Banner = ({
   genres,
   vote_average,
   overview,
+  trailerVideoKey,
 }) => {
+  const { setIsShowing, setContent } = useModalContext();
+
   if (!title) {
     return null;
   }
+
   const groupedCrews = groupBy(crews, "job");
   return (
     <div className="relative overflow-hidden bg-black text-white shadow-sm shadow-slate-500">
@@ -54,8 +59,19 @@ const Banner = ({
               />{" "}
               Rating
             </div>
-            <button>
-              <FontAwesomeIcon icon={faPlay} className="mr-1" />
+            <button
+              onClick={() => {
+                setIsShowing(true);
+                setContent(
+                  <iframe
+                    title="trailer"
+                    src={`https://www.youtube.com/embed/${trailerVideoKey}`}
+                    className="aspect-video w-[50vw]"
+                  />,
+                );
+              }}
+            >
+              <FontAwesomeIcon icon={faPlay} className="mr-1 cursor-pointer" />
               Trailer
             </button>
           </div>

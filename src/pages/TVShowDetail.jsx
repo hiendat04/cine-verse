@@ -11,7 +11,7 @@ const TVShowDetail = () => {
   const { id } = useParams();
 
   const { data: tvInfo, isLoading } = useFetch({
-    url: `/tv/${id}?append_to_response=content_ratings,aggregate_credits`,
+    url: `/tv/${id}?append_to_response=content_ratings,aggregate_credits,videos`,
   });
 
   const { data: recommendationResponse, isLoading: isRecommendationLoading } =
@@ -51,6 +51,11 @@ const TVShowDetail = () => {
         genres={tvInfo.genres}
         vote_average={tvInfo.vote_average}
         overview={tvInfo.overview}
+        trailerVideoKey={
+          (tvInfo.videos?.results || []).find(
+            (video) => video.type == "Trailer",
+          )?.key
+        }
       />
       <div className="bg-black text-[1.2vw] text-white">
         <div className="sm:g-8 mx-auto flex max-w-screen-xl gap-6 px-6 py-10">
