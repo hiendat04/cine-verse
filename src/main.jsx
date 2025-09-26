@@ -2,12 +2,14 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
-import TVShowDetail from "@pages/TVShowDetail";
 import RootLayout from "@pages/RootLayout";
-import HomePage from "@pages/HomePage";
-import MovieDetail from "@pages/MovieDetail";
 import ModalProvider from "@context/ModalProvider";
-import PeoplePage from "@pages/PeoplePage";
+import { lazy } from "react";
+
+const HomePage = lazy(() => import("@pages/HomePage"));
+const MovieDetail = lazy(() => import("@pages/MovieDetail"));
+const TVShowDetail = lazy(() => import("@pages/TVShowDetail"));
+const PeoplePage = lazy(() => import("@pages/PeoplePage"));
 
 const router = createBrowserRouter([
   {
