@@ -1,8 +1,12 @@
 import ImageComponent from "@components/Image";
+import { Link } from "react-router-dom";
 
 const ActorInfo = ({ id, name, character, profile_path, episode_count }) => {
   return (
-    <div className="m-2 rounded-lg border border-slate-300 bg-black shadow-sm">
+    <Link
+      to={`/people/${id}`}
+      className="m-2 rounded-lg border border-slate-300 bg-black shadow-sm"
+    >
       <ImageComponent
         className="rounded-lg"
         src={
@@ -22,7 +26,7 @@ const ActorInfo = ({ id, name, character, profile_path, episode_count }) => {
           </p>
         )}
       </div>
-    </div>
+    </Link>
   );
 };
 export default ActorInfo;

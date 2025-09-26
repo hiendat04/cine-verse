@@ -61,6 +61,7 @@ const MovieDetail = () => {
             <RelatedMediaList
               mediaList={relatedMovies}
               isLoading={isRelatedMediaListLoading}
+              title='More Like This'
             />
           </div>
           <div className="flex-1">
