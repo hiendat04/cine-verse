@@ -1,9 +1,12 @@
 import ImageComponent from "@components/Image";
 import RelatedMediaList from "@components/MediaDetail/RelatedMediaList";
+import { useLoaderData } from "react-router-dom";
 
 const PeoplePage = () => {
+  const data = useLoaderData();
+
   return (
-    <div className="container"> 
+    <div className="container">
       <div className="flex gap-6">
         <div className="flex-1">
           <ImageComponent src="" width={600} height={900} className="mb-6" />
