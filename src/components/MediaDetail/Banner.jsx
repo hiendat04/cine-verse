@@ -28,7 +28,9 @@ const Banner = ({
     <div className="relative overflow-hidden bg-black text-white shadow-sm shadow-slate-500">
       <ImageComponent
         className="absolute inset-0 aspect-video w-full brightness-[.2]"
-        src={`https://image.tmdb.org/t/p/original${backdrop_path}`}
+        src={
+          backdrop_path && `https://image.tmdb.org/t/p/original${backdrop_path}`
+        }
         width={900}
         height={500}
       />

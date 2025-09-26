@@ -1,13 +1,7 @@
 import ImageComponent from "@components/Image";
 import RelatedMediaList from "@components/MediaDetail/RelatedMediaList";
+import { GENDER_MAPPING } from "@libs/constant";
 import { useLoaderData } from "react-router-dom";
-
-const GENDER_MAPPING = {
-  0: "Not set / not specified",
-  1: "Female",
-  2: "Male",
-  3: "Non-binary",
-};
 
 const PeoplePage = () => {
   const peopleInfo = useLoaderData();
@@ -18,7 +12,7 @@ const PeoplePage = () => {
         <div className="flex gap-15">
           <div className="flex-1">
             <ImageComponent
-              src={`https://media.themoviedb.org/t/p/w600_and_h900_bestv2/${peopleInfo.profile_path}`}
+              src={peopleInfo.profile_path && `https://media.themoviedb.org/t/p/w600_and_h900_bestv2/${peopleInfo.profile_path}`}
               width={600}
               height={900}
               className="mb-6 rounded"

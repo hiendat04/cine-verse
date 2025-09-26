@@ -10,9 +10,8 @@ const ActorInfo = ({ id, name, character, profile_path, episode_count }) => {
       <ImageComponent
         className="rounded-lg"
         src={
-          profile_path
-            ? `https://media.themoviedb.org/t/p/w276_and_h350_face${profile_path}`
-            : "/ActorNoImage.svg"
+          profile_path &&
+          `https://media.themoviedb.org/t/p/w276_and_h350_face${profile_path}`
         }
         width={276}
         height={350}
