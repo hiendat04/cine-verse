@@ -55,13 +55,13 @@ const MovieDetail = () => {
         }
       />
       <div className="bg-black text-[1.2vw] text-white">
-        <div className="sm:g-8 mx-auto flex max-w-screen-xl gap-6 px-6 py-10">
+        <div className="container">
           <div className="flex-[2]">
             <ActorList actors={movieInfo?.credits?.cast || []} />
             <RelatedMediaList
               mediaList={relatedMovies}
               isLoading={isRelatedMediaListLoading}
-              title='More Like This'
+              title="More Like This"
             />
           </div>
           <div className="flex-1">
