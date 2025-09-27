@@ -2,9 +2,10 @@ import { useForm } from "react-hook-form";
 import FormField from "./FormField";
 import MediaTypeInput from "./FormInputs/MediaTypeInput";
 import GenresInput from "./FormInputs/GenresInput";
+import RatingInput from "./FormInputs/RatingInput";
 
 const SearchForm = () => {
-  const { handleSubmit, control, register } = useForm();
+  const { handleSubmit, control } = useForm();
 
   const onSubmit = (data) => {
     console.log(JSON.stringify(data));
@@ -12,7 +13,7 @@ const SearchForm = () => {
 
   return (
     <div>
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-3">
         <FormField
           name="mediaType"
           label="Media Type"
@@ -24,6 +25,12 @@ const SearchForm = () => {
           label="Genres"
           control={control}
           Component={GenresInput}
+        />
+        <FormField
+          name="rating"
+          label="Rating"
+          control={control}
+          Component={RatingInput}
         />
         <input type="submit" />
       </form>
