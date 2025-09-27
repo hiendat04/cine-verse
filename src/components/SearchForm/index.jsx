@@ -3,9 +3,10 @@ import FormField from "./FormField";
 import MediaTypeInput from "./FormInputs/MediaTypeInput";
 import GenresInput from "./FormInputs/GenresInput";
 import RatingInput from "./FormInputs/RatingInput";
+import { useEffect } from "react";
 
-const SearchForm = () => {
-  const { handleSubmit, control } = useForm({
+const SearchForm = ({ setSearchFormValues }) => {
+  const { handleSubmit, control, watch } = useForm({
     defaultValues: {
       mediaType: "movie",
       genres: [],
@@ -17,8 +18,14 @@ const SearchForm = () => {
     console.log(JSON.stringify(data));
   };
 
+  const formValues = watch();
+
+  useEffect(() => {
+    setSearchFormValues(formValues);
+  }, [JSON.stringify(formValues)]);
+
   return (
-    <div>
+    <div className="rounded-lg border p-4 shadow-md">
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-3">
         <FormField
           name="mediaType"
@@ -38,7 +45,6 @@ const SearchForm = () => {
           control={control}
           Component={RatingInput}
         />
-        <input type="submit" />
       </form>
     </div>
   );
