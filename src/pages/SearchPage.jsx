@@ -1,7 +1,7 @@
 import RelatedMediaList from "@components/MediaDetail/RelatedMediaList";
 import SearchForm from "@components/SearchForm";
 import useFetch from "@hooks/useFetch";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 const SearchPage = () => {
   const [searchFormValues, setSearchFormValues] = useState({
